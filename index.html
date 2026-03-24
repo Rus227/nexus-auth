@@ -141,7 +141,6 @@
         const urlParams = new URLSearchParams(window.location.search);
         const mode = urlParams.get('mode');
         const oobCode = urlParams.get('oobCode');
-        const apiKey = urlParams.get('apiKey');
         
         const loading = document.getElementById('loading');
         const confirmBox = document.getElementById('confirmBox');
@@ -182,14 +181,15 @@
             errorText.textContent = 'Неверная ссылка';
         }
         
+        // 🔥 ИСПРАВЛЕННАЯ ССЫЛКА
         confirmBtn.onclick = () => {
             confirmBox.classList.add('hidden');
             loading.classList.remove('hidden');
-            window.location.href = `intent://confirm#Intent;package=${packageName};S.email=${encodeURIComponent(email)};S.link=${encodeURIComponent(link)};end`;
+            window.location.href = `nexus://confirm?email=${encodeURIComponent(email)}&link=${encodeURIComponent(link)}`;
         };
         
         cancelBtn.onclick = () => {
-            window.location.href = `intent://cancel#Intent;package=${packageName};end`;
+            window.location.href = `nexus://cancel`;
         };
         
         retryBtn.onclick = () => {
